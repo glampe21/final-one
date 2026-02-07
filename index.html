@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Minute Cryptic 💘</title>
+<style>
+  /* === Basic Page Styling === */
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #fff6f8;
+    color: #333;
+    padding: 24px;
+    max-width: 600px;
+    margin: auto;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2em;
+    color: #e60073;
+  }
+
+  .clue {
+    margin: 20px 0;
+    line-height: 1.5;
+    font-size: 1.1em;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    margin-top: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+
+  button {
+    margin-top: 12px;
+    padding: 12px;
+    width: 100%;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    border: none;
+    color: #fff;
+    background: #e60073;
+    transition: background 0.2s;
+  }
+
+  button:hover {
+    background: #ff3399;
+  }
+
+  .hint, .success {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 1em;
+    line-height: 1.5;
+  }
+
+  .hint {
+    background: #ffe3ea;
+    color: #990033;
+  }
+
+  .success {
+    background: #e6ffef;
+    color: #006633;
+    font-weight: bold;
+  }
+
+  .letter {
+    font-weight: bold;
+    color: #e60073;
+  }
+
+  .button-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .button-row button {
+    flex: 1;
+  }
+
+</style>
+</head>
+<body>
+
+<h1>💘 Minute Cryptic: Valentine Edition</h1>
+
+<p><strong>Answer format:</strong> 2 words, 6 letters total</p>
+
+<div class="clue">
+  <p><strong>Clue:</strong></p>
+  <p>
+    Said softly, never done.<br>
+    Held close, brief but full of feeling.<br>
+    Obvious once you stop treating it like a question.<br>
+    Remember who you already are to me.
+  </p>
+</div>
+
+<input type="text" id="answer" placeholder="Type your answer…" />
+
+<div class="button-row">
+  <button onclick="checkAnswer()">Submit</button>
+  <button onclick="showNudgeHint()">Hint (Nudge)</button>
+  <button onclick="showLetter()">Hint (Letter)</button>
+</div>
+
+<div id="message"></div>
+
+<script>
+  /* === Nudge Hints === */
+  const nudges = [
+    "This is something you say, not something you do.",
+    "It’s short, direct, and affectionate.",
+    "Think less “question,” more “claim.”",
+    "The first word is something you already are to me."
+  ];
+
+  let nudgeIndex = 0;
+
+  /* === Letter Reveal Hint === */
+  const answerLetters = ["B","E","M","I","N","E"];
+  let letterIndex = 0;
+
+  /* === Show Next Nudge Hint === */
+  function showNudgeHint() {
+    if (nudgeIndex < nudges.length) {
+      document.getElementById("message").innerHTML = `<div class="hint">${nudges[nudgeIndex]}</div>`;
+      nudgeIndex++;
+    } else {
+      document.getElementById("message").innerHTML = `<div class="hint">No more nudges — trust your gut 💕</div>`;
+    }
+  }
+
+  /* === Show Next Letter === */
+  function showLetter() {
+    if (letterIndex < answerLetters.length) {
+      let revealed = answerLetters.slice(0, letterIndex + 1).join("");
+      document.getElementById("message").innerHTML = `<div class="hint">Letters revealed: <span class="letter">${revealed}</span></div>`;
+      letterIndex++;
+    } else {
+      document.getElementById("message").innerHTML = `<div class="hint">All letters revealed: <span class="letter">${answerLetters.join("")}</span></div>`;
+    }
+  }
+
+  /* === Check Answer === */
+  function checkAnswer() {
+    const input = document.getElementById("answer").value.trim().toUpperCase();
+    if (input === "BE MINE") {
+      document.getElementById("message").innerHTML = `
+        <div class="success">
+          No timer on this one—just wanted you to know how I feel.<br><br>
+          So… will you be my Valentine? ❤️
+        </div>`;
+    } else {
+      document.getElementById("message").innerHTML = `<div class="hint">Not quite — you’re close 💗</div>`;
+    }
+  }
+
+  /* === Optional: Reset Function (for repeated play) === */
+  function resetGame() {
+    document.getElementById("answer").value = "";
+    document.getElementById("message").innerHTML = "";
+    nudgeIndex = 0;
+    letterIndex = 0;
+  }
+
+</script>
+
+</body>
+</html>
